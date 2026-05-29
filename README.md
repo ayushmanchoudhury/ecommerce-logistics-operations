@@ -35,9 +35,9 @@ Director of Logistics, and Marketing Analytics Manager.
   respectively, and the lowest average review scores in the dataset (3.8-3.9 stars).
 - SP has the highest order volume by far (~40K orders) and a 4.5% late rate -- better
   than the national average. High volume does not mean worse performance here.
-- Remote North states (AM, AP, AC) have very low late rates (2-3%) but set very
-  conservative estimated delivery windows -- they arrive early but the estimates
-  are padded significantly.
+- North states like AM and RO have late rates under 3%, but set very conservative
+  estimated delivery windows -- they arrive early relative to the estimate, but the
+  estimates appear significantly padded.
 
 **Review Scores & Delay**
 - There is a consistent negative relationship between delay and review score:
@@ -50,14 +50,14 @@ Director of Logistics, and Marketing Analytics Manager.
   they fall off a cliff around day 4.
 
 **Customer Segments**
-- 93% of customers in the dataset are one-time buyers (3% repeat rate from executive KPIs).
+- 97% of customers in the dataset are one-time buyers (3% repeat rate from executive KPIs).
   This is typical for a generalist marketplace where customers often buy once from a
   category and don't return.
 - Champions (5.1K customers, ~5.5% of base) and Loyal High-Spenders (17.7K, ~19%)
   represent the top two tiers by recency and monetary value combined.
 
 **Payment Behavior**
-- Credit card accounts for 78.5% of total revenue and 77% of order volume.
+- Credit card accounts for 78.5% of total revenue and 75% of order volume.
 - Average installment count for credit card orders is 3.5, reflecting common use of
   parcelamento (installment payment culture) in Brazil.
 
@@ -275,8 +275,8 @@ communication at day 3, not day 7."
 
 **On regional performance:**
 "AL, MA, and SE have the highest late delivery rates -- 15-21% -- and the worst review
-scores. The North states like AM and AP actually have very low late rates because the
-estimated delivery windows are set conservatively. So the logistics problem is really
+scores. States like AM and RO in the North actually have late rates under 3% because
+the estimated delivery windows are set conservatively. So the logistics problem is
 concentrated in the Northeast, not the North."
 
 ---
