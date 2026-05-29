@@ -1,0 +1,2 @@
+total_delivered_orders,unique_customers,total_revenue,total_freight,avg_delivery_days,avg_delay_days,late_orders,on_time_rate_pct,avg_review_score,top_revenue_state,worst_delay_state,most_common_payment_type,repeat_customer_rate_pct
+96470,93350,15418394.83,2198145.9,12.5,-11.88,6534,93.23,4.156,SP,AP,credit_card,3.0

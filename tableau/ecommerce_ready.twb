@@ -1,0 +1,736 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook original-version="18.1" source-build="2026.1.2 (20261.26.0512.1636)" source-platform="mac" version="18.1">
+  <document-format-change-manifest>
+    <AnimationOnByDefault />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SheetIdentifierTracking />
+    <_.fcp.VConnDownstreamExtractsWithWarnings.true...VConnDownstreamExtractsWithWarnings />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name="ui.encoding.shelf.height" value="24" />
+    <preference name="ui.shelf.height" value="26" />
+  </preferences>
+  <datasources>
+    <datasource caption="tableau_state_analysis" inline="true" name="federated.03oo9v01n9p18d16cmezh1pgtfsl" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="tableau_state_analysis" name="textscan.1ad85a61dewdx41bki9340fodame">
+            <connection class="textscan" directory="/Users/ayushmanchowdhury/ecommerce-logistics-operations/data/tableau" filename="tableau_state_analysis.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.1ad85a61dewdx41bki9340fodame" name="tableau_state_analysis.csv" table="[tableau_state_analysis#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            <column datatype="string" name="customer_state" ordinal="0" />
+            <column datatype="integer" name="total_orders" ordinal="1" />
+            <column datatype="real" name="total_revenue" ordinal="2" />
+            <column datatype="real" name="total_freight" ordinal="3" />
+            <column datatype="real" name="avg_delivery_days" ordinal="4" />
+            <column datatype="real" name="avg_delay_days" ordinal="5" />
+            <column datatype="integer" name="late_orders" ordinal="6" />
+            <column datatype="real" name="on_time_rate_pct" ordinal="7" />
+            <column datatype="real" name="avg_review_score" ordinal="8" />
+            <column datatype="real" name="pct_1_star" ordinal="9" />
+            <column datatype="real" name="pct_5_star" ordinal="10" />
+            <column datatype="real" name="late_rate_pct" ordinal="11" />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class="capability">
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[tableau_state_analysis.csv]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype="string" name="character-set">"UTF-8"</attribute>
+              <attribute datatype="string" name="collation">"en_US"</attribute>
+              <attribute datatype="string" name="field-delimiter">","</attribute>
+              <attribute datatype="string" name="header-row">"true"</attribute>
+              <attribute datatype="string" name="locale">"en_US"</attribute>
+              <attribute datatype="string" name="single-char">""</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>customer_state</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[customer_state]</local-name>
+            <parent-name>[tableau_state_analysis.csv]</parent-name>
+            <remote-alias>customer_state</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <scale>1</scale>
+            <width>1073741823</width>
+            <contains-null>true</contains-null>
+            <collation flag="0" name="LEN_RUS" />
+            <object-id>[tableau_state_analysis.csv_719E99CA806E443E9C4A7CD5BEC95FC1]</object-id>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>total_orders</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[total_orders]</local-name>
+            <parent-name>[tableau_state_analysis.csv]</parent-name>
+            <remote-alias>total_orders</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[tableau_state_analysis.csv_719E99CA806E443E9C4A7CD5BEC95FC1]</object-id>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>total_revenue</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[total_revenue]</local-name>
+            <parent-name>[tableau_state_analysis.csv]</parent-name>
+            <remote-alias>total_revenue</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[tableau_state_analysis.csv_719E99CA806E443E9C4A7CD5BEC95FC1]</object-id>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>total_freight</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[total_freight]</local-name>
+            <parent-name>[tableau_state_analysis.csv]</parent-name>
+            <remote-alias>total_freight</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[tableau_state_analysis.csv_719E99CA806E443E9C4A7CD5BEC95FC1]</object-id>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>avg_delivery_days</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_delivery_days]</local-name>
+            <parent-name>[tableau_state_analysis.csv]</parent-name>
+            <remote-alias>avg_delivery_days</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[tableau_state_analysis.csv_719E99CA806E443E9C4A7CD5BEC95FC1]</object-id>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>avg_delay_days</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_delay_days]</local-name>
+            <parent-name>[tableau_state_analysis.csv]</parent-name>
+            <remote-alias>avg_delay_days</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[tableau_state_analysis.csv_719E99CA806E443E9C4A7CD5BEC95FC1]</object-id>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>late_orders</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[late_orders]</local-name>
+            <parent-name>[tableau_state_analysis.csv]</parent-name>
+            <remote-alias>late_orders</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[tableau_state_analysis.csv_719E99CA806E443E9C4A7CD5BEC95FC1]</object-id>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>on_time_rate_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[on_time_rate_pct]</local-name>
+            <parent-name>[tableau_state_analysis.csv]</parent-name>
+            <remote-alias>on_time_rate_pct</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[tableau_state_analysis.csv_719E99CA806E443E9C4A7CD5BEC95FC1]</object-id>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>avg_review_score</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[avg_review_score]</local-name>
+            <parent-name>[tableau_state_analysis.csv]</parent-name>
+            <remote-alias>avg_review_score</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[tableau_state_analysis.csv_719E99CA806E443E9C4A7CD5BEC95FC1]</object-id>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>pct_1_star</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[pct_1_star]</local-name>
+            <parent-name>[tableau_state_analysis.csv]</parent-name>
+            <remote-alias>pct_1_star</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[tableau_state_analysis.csv_719E99CA806E443E9C4A7CD5BEC95FC1]</object-id>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>pct_5_star</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[pct_5_star]</local-name>
+            <parent-name>[tableau_state_analysis.csv]</parent-name>
+            <remote-alias>pct_5_star</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[tableau_state_analysis.csv_719E99CA806E443E9C4A7CD5BEC95FC1]</object-id>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>late_rate_pct</remote-name>
+            <remote-type>5</remote-type>
+            <local-name>[late_rate_pct]</local-name>
+            <parent-name>[tableau_state_analysis.csv]</parent-name>
+            <remote-alias>late_rate_pct</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <object-id>[tableau_state_analysis.csv_719E99CA806E443E9C4A7CD5BEC95FC1]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled="yes" />
+      <column caption="tableau_state_analysis.csv" datatype="table" name="[__tableau_internal_object_id__].[tableau_state_analysis.csv_719E99CA806E443E9C4A7CD5BEC95FC1]" role="measure" type="quantitative" />
+      <column caption="Avg Delay Days" datatype="real" name="[avg_delay_days]" role="measure" type="quantitative" />
+      <column caption="Avg Delivery Days" datatype="real" name="[avg_delivery_days]" role="measure" type="quantitative" />
+      <column caption="Avg Review Score" datatype="real" name="[avg_review_score]" role="measure" type="quantitative" />
+      <column caption="Customer State" datatype="string" name="[customer_state]" role="dimension" semantic-role="[State].[Name]" type="nominal" />
+      <column caption="Late Orders" datatype="integer" name="[late_orders]" role="measure" type="quantitative" />
+      <column caption="Late Rate Pct" datatype="real" name="[late_rate_pct]" role="measure" type="quantitative" />
+      <column caption="On Time Rate Pct" datatype="real" name="[on_time_rate_pct]" role="measure" type="quantitative" />
+      <column caption="Pct 1 Star" datatype="real" name="[pct_1_star]" role="measure" type="quantitative" />
+      <column caption="Pct 5 Star" datatype="real" name="[pct_5_star]" role="measure" type="quantitative" />
+      <column caption="Total Freight" datatype="real" name="[total_freight]" role="measure" type="quantitative" />
+      <column caption="Total Orders" datatype="integer" name="[total_orders]" role="measure" type="quantitative" />
+      <column caption="Total Revenue" datatype="real" name="[total_revenue]" role="measure" type="quantitative" />
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
+      <semantic-values>
+        <semantic-value key="[Country].[Name]" value="&quot;United States&quot;" />
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption="tableau_state_analysis.csv" id="tableau_state_analysis.csv_719E99CA806E443E9C4A7CD5BEC95FC1">
+            <properties context="">
+              <relation connection="textscan.1ad85a61dewdx41bki9340fodame" name="tableau_state_analysis.csv" table="[tableau_state_analysis#csv]" type="table">
+                <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+                  <column datatype="string" name="customer_state" ordinal="0" />
+                  <column datatype="integer" name="total_orders" ordinal="1" />
+                  <column datatype="real" name="total_revenue" ordinal="2" />
+                  <column datatype="real" name="total_freight" ordinal="3" />
+                  <column datatype="real" name="avg_delivery_days" ordinal="4" />
+                  <column datatype="real" name="avg_delay_days" ordinal="5" />
+                  <column datatype="integer" name="late_orders" ordinal="6" />
+                  <column datatype="real" name="on_time_rate_pct" ordinal="7" />
+                  <column datatype="real" name="avg_review_score" ordinal="8" />
+                  <column datatype="real" name="pct_1_star" ordinal="9" />
+                  <column datatype="real" name="pct_5_star" ordinal="10" />
+                  <column datatype="real" name="late_rate_pct" ordinal="11" />
+                </columns>
+              </relation>
+            </properties>
+            <properties context="extract">
+              <relation name="Extract" table="[Extract].[Extract]" type="table" />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  <datasource caption="Monthly Trend" inline="true" name="federated.5eaa8b32313f2a31caa64f149214" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Monthly Trend" name="textscan.0c69de3efe0c5e75342399d743f4">
+            <connection class="textscan" directory="/Users/ayushmanchowdhury/ecommerce-logistics-operations/data/tableau" filename="tableau_monthly_trend.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.0c69de3efe0c5e75342399d743f4" name="tableau_monthly_trend.csv" table="[tableau_monthly_trend#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            </columns>
+        </relation>
+        </connection>
+      <aliases enabled="yes" />
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
+      <semantic-values>
+        <semantic-value key="[Country].[Name]" value="&quot;United States&quot;" />
+      </semantic-values>
+      </datasource>
+  <datasource caption="Delay Buckets" inline="true" name="federated.f57cb1f7093482e899645bd27dba" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Delay Buckets" name="textscan.c0b5d86444f51ae3fd406ac532cc">
+            <connection class="textscan" directory="/Users/ayushmanchowdhury/ecommerce-logistics-operations/data/tableau" filename="tableau_delay_buckets.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.c0b5d86444f51ae3fd406ac532cc" name="tableau_delay_buckets.csv" table="[tableau_delay_buckets#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            </columns>
+        </relation>
+        </connection>
+      <aliases enabled="yes" />
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
+      <semantic-values>
+        <semantic-value key="[Country].[Name]" value="&quot;United States&quot;" />
+      </semantic-values>
+      </datasource>
+  <datasource caption="RFM Segments" inline="true" name="federated.4d2d25974c960b84245708cf925d" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="RFM Segments" name="textscan.fcede946da4e2a0ef376014acd5c">
+            <connection class="textscan" directory="/Users/ayushmanchowdhury/ecommerce-logistics-operations/data/tableau" filename="tableau_rfm_segments.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.fcede946da4e2a0ef376014acd5c" name="tableau_rfm_segments.csv" table="[tableau_rfm_segments#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            </columns>
+        </relation>
+        </connection>
+      <aliases enabled="yes" />
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
+      <semantic-values>
+        <semantic-value key="[Country].[Name]" value="&quot;United States&quot;" />
+      </semantic-values>
+      </datasource>
+  <datasource caption="Executive KPIs" inline="true" name="federated.2621b52cb7d8c22ba7aae4c96b61" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Executive KPIs" name="textscan.2d3f4a645fa97d36d63df06f8a9a">
+            <connection class="textscan" directory="/Users/ayushmanchowdhury/ecommerce-logistics-operations/data/tableau" filename="tableau_executive_kpis.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.2d3f4a645fa97d36d63df06f8a9a" name="tableau_executive_kpis.csv" table="[tableau_executive_kpis#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            </columns>
+        </relation>
+        </connection>
+      <aliases enabled="yes" />
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
+      <semantic-values>
+        <semantic-value key="[Country].[Name]" value="&quot;United States&quot;" />
+      </semantic-values>
+      </datasource>
+  <datasource caption="Payment Summary" inline="true" name="federated.1c62d24a7094efb27fbb1b200469" version="18.1">
+      <connection class="federated">
+        <named-connections>
+          <named-connection caption="Payment Summary" name="textscan.c88237dd18c9d58b7399d3167899">
+            <connection class="textscan" directory="/Users/ayushmanchowdhury/ecommerce-logistics-operations/data/tableau" filename="tableau_payment_summary.csv" password="" server="" />
+          </named-connection>
+        </named-connections>
+        <relation connection="textscan.c88237dd18c9d58b7399d3167899" name="tableau_payment_summary.csv" table="[tableau_payment_summary#csv]" type="table">
+          <columns character-set="UTF-8" header="yes" locale="en_US" separator=",">
+            </columns>
+        </relation>
+        </connection>
+      <aliases enabled="yes" />
+      <layout dim-ordering="alphabetic" measure-ordering="alphabetic" show-structure="true" />
+      <semantic-values>
+        <semantic-value key="[Country].[Name]" value="&quot;United States&quot;" />
+      </semantic-values>
+      </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name="Revenue by State">
+      <table>
+        <view>
+          <datasources />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{B058C28E-2810-4ED7-8981-DB7F2BD7BA58}" />
+    </worksheet>
+  <worksheet name="Monthly Orders Trend">
+      <table>
+        <view>
+          <datasources />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{ED1DC6DD-973F-4D9A-812A-CAA6924C0251}" />
+    </worksheet>
+  <worksheet name="Delay by State">
+      <table>
+        <view>
+          <datasources />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{C99E2BEE-665E-440D-A5CF-3D2BF11DB550}" />
+    </worksheet>
+  <worksheet name="On-Time Rate by State">
+      <table>
+        <view>
+          <datasources />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{6AAC382E-7F75-4928-A04B-FC7FCB6DEA67}" />
+    </worksheet>
+  <worksheet name="Score by Delay Bucket">
+      <table>
+        <view>
+          <datasources />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{E6B56DE5-ED43-49CC-BE34-FC2F173A8046}" />
+    </worksheet>
+  <worksheet name="State Delay vs Review">
+      <table>
+        <view>
+          <datasources />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{62A9E805-5E7F-4F98-B2E5-155C7D04B2F3}" />
+    </worksheet>
+  <worksheet name="Segment Customer Count">
+      <table>
+        <view>
+          <datasources />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{9CE19D86-6552-4183-8C50-CFC75002D757}" />
+    </worksheet>
+  <worksheet name="Segment Revenue">
+      <table>
+        <view>
+          <datasources />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{95274BB8-A943-4D81-84A2-9F587EFE5075}" />
+    </worksheet>
+  <worksheet name="Recency vs Monetary">
+      <table>
+        <view>
+          <datasources />
+          <aggregation value="true" />
+        </view>
+        <style />
+        <panes>
+          <pane selection-relaxation-option="selection-relaxation-allow">
+            <view>
+              <breakdown value="auto" />
+            </view>
+            <mark class="Automatic" />
+          </pane>
+        </panes>
+        <rows />
+        <cols />
+      </table>
+      <simple-id uuid="{5665E2AD-7386-4F1D-B92A-2B461A4D0C46}" />
+    </worksheet>
+  </worksheets>
+  <windows source-height="30">
+    <window class="worksheet" maximized="true" name="Revenue by State">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{20C2A80A-557F-47DB-8A24-1F6874317AB6}" />
+    </window>
+  <window class="worksheet" maximized="true" name="Monthly Orders Trend">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{0EBD0490-3DD9-46C8-9E5A-75924E4BCFA5}" />
+    </window>
+  <window class="worksheet" maximized="true" name="Delay by State">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{C6137DCA-040B-451F-AA9D-6A5658C017D9}" />
+    </window>
+  <window class="worksheet" maximized="true" name="On-Time Rate by State">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{0F692E52-2AAD-45B8-A028-2C6FABE1352D}" />
+    </window>
+  <window class="worksheet" maximized="true" name="Score by Delay Bucket">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{8FC2AAEA-432B-4AE2-B2A4-D96DE2493834}" />
+    </window>
+  <window class="worksheet" maximized="true" name="State Delay vs Review">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{BBC29A70-5767-4A98-948F-16A5839E4D70}" />
+    </window>
+  <window class="worksheet" maximized="true" name="Segment Customer Count">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{2B2024DE-86BB-4399-9ED1-15975B902F07}" />
+    </window>
+  <window class="worksheet" maximized="true" name="Segment Revenue">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{9AE50BE9-A1CC-41C9-8809-C88C0E765C71}" />
+    </window>
+  <window class="worksheet" maximized="true" name="Recency vs Monetary">
+      <cards>
+        <edge name="left">
+          <strip size="160">
+            <card type="pages" />
+            <card type="filters" />
+            <card type="marks" />
+          </strip>
+        </edge>
+        <edge name="top">
+          <strip size="2147483647">
+            <card type="columns" />
+          </strip>
+          <strip size="2147483647">
+            <card type="rows" />
+          </strip>
+          <strip size="31">
+            <card type="title" />
+          </strip>
+        </edge>
+      </cards>
+      <simple-id uuid="{4FECFEBF-9AEA-4A78-8C5B-12783B43F13B}" />
+    </window>
+  </windows>
+  </workbook>

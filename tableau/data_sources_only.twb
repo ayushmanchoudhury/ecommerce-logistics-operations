@@ -1,0 +1,792 @@
+<?xml version='1.0' encoding='utf-8' ?>
+<workbook source-build="20230.23.0928.0000" source-platform="mac" version="18.1" xmlns:user="http://www.tableausoftware.com/xml/user">
+  <preferences>
+    <color-palette name="Ecommerce Custom" type="ordered-sequential">
+      <color>#2d6a4f</color>
+      <color>#52b788</color>
+      <color>#74c69d</color>
+      <color>#2196F3</color>
+      <color>#6c757d</color>
+      <color>#f77f00</color>
+      <color>#e63946</color>
+      <color>#d62828</color>
+    </color-palette>
+  </preferences>
+  <datasources>
+    <datasource caption="State Analysis" inline="true" name="state_analysis" version="18.1">
+      <connection class="textscan" filename="/Users/ayushmanchowdhury/ecommerce-logistics-operations/data/tableau/tableau_state_analysis.csv" separator="," locale="en_US" preview_is_fresh="false">
+        <relation name="tableau_state_analysis" table="[tableau_state_analysis#csv]" type="table" />
+        <cols>
+          <map key="[customer_state]" value="[tableau_state_analysis#csv].[customer_state]" />
+          <map key="[total_orders]" value="[tableau_state_analysis#csv].[total_orders]" />
+          <map key="[total_revenue]" value="[tableau_state_analysis#csv].[total_revenue]" />
+          <map key="[total_freight]" value="[tableau_state_analysis#csv].[total_freight]" />
+          <map key="[avg_delivery_days]" value="[tableau_state_analysis#csv].[avg_delivery_days]" />
+          <map key="[avg_delay_days]" value="[tableau_state_analysis#csv].[avg_delay_days]" />
+          <map key="[late_orders]" value="[tableau_state_analysis#csv].[late_orders]" />
+          <map key="[on_time_rate_pct]" value="[tableau_state_analysis#csv].[on_time_rate_pct]" />
+          <map key="[avg_review_score]" value="[tableau_state_analysis#csv].[avg_review_score]" />
+          <map key="[pct_1_star]" value="[tableau_state_analysis#csv].[pct_1_star]" />
+          <map key="[pct_5_star]" value="[tableau_state_analysis#csv].[pct_5_star]" />
+          <map key="[late_rate_pct]" value="[tableau_state_analysis#csv].[late_rate_pct]" />
+        </cols>
+        <metadata-records>
+          <metadata-record class="column">
+            <remote-name>customer_state</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[customer_state]</local-name>
+            <parent-name>[tableau_state_analysis#csv]</parent-name>
+            <remote-alias>customer_state</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>total_orders</remote-name>
+            <remote-type>4</remote-type>
+            <local-name>[total_orders]</local-name>
+            <parent-name>[tableau_state_analysis#csv]</parent-name>
+            <remote-alias>total_orders</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>total_revenue</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[total_revenue]</local-name>
+            <parent-name>[tableau_state_analysis#csv]</parent-name>
+            <remote-alias>total_revenue</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>total_freight</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[total_freight]</local-name>
+            <parent-name>[tableau_state_analysis#csv]</parent-name>
+            <remote-alias>total_freight</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>avg_delivery_days</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[avg_delivery_days]</local-name>
+            <parent-name>[tableau_state_analysis#csv]</parent-name>
+            <remote-alias>avg_delivery_days</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>avg_delay_days</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[avg_delay_days]</local-name>
+            <parent-name>[tableau_state_analysis#csv]</parent-name>
+            <remote-alias>avg_delay_days</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>late_orders</remote-name>
+            <remote-type>4</remote-type>
+            <local-name>[late_orders]</local-name>
+            <parent-name>[tableau_state_analysis#csv]</parent-name>
+            <remote-alias>late_orders</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>on_time_rate_pct</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[on_time_rate_pct]</local-name>
+            <parent-name>[tableau_state_analysis#csv]</parent-name>
+            <remote-alias>on_time_rate_pct</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>avg_review_score</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[avg_review_score]</local-name>
+            <parent-name>[tableau_state_analysis#csv]</parent-name>
+            <remote-alias>avg_review_score</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>pct_1_star</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[pct_1_star]</local-name>
+            <parent-name>[tableau_state_analysis#csv]</parent-name>
+            <remote-alias>pct_1_star</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>pct_5_star</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[pct_5_star]</local-name>
+            <parent-name>[tableau_state_analysis#csv]</parent-name>
+            <remote-alias>pct_5_star</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>late_rate_pct</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[late_rate_pct]</local-name>
+            <parent-name>[tableau_state_analysis#csv]</parent-name>
+            <remote-alias>late_rate_pct</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <column caption="Customer State" datatype="string" name="[customer_state]" role="dimension" type="nominal" />
+      <column caption="Total Orders" datatype="integer" name="[total_orders]" role="measure" type="quantitative" />
+      <column caption="Total Revenue" datatype="real" name="[total_revenue]" role="measure" type="quantitative" />
+      <column caption="Total Freight" datatype="real" name="[total_freight]" role="measure" type="quantitative" />
+      <column caption="Avg Delivery Days" datatype="real" name="[avg_delivery_days]" role="measure" type="quantitative" />
+      <column caption="Avg Delay Days" datatype="real" name="[avg_delay_days]" role="measure" type="quantitative" />
+      <column caption="Late Orders" datatype="integer" name="[late_orders]" role="measure" type="quantitative" />
+      <column caption="On-Time Rate Pct" datatype="real" name="[on_time_rate_pct]" role="measure" type="quantitative" />
+      <column caption="Avg Review Score" datatype="real" name="[avg_review_score]" role="measure" type="quantitative" />
+      <column caption="Pct 1 Star" datatype="real" name="[pct_1_star]" role="measure" type="quantitative" />
+      <column caption="Pct 5 Star" datatype="real" name="[pct_5_star]" role="measure" type="quantitative" />
+      <column caption="Late Rate Pct" datatype="real" name="[late_rate_pct]" role="measure" type="quantitative" />
+      <column caption="On-Time Rate (0-1)" datatype="real" name="[on_time_rate_fmt]" role="measure" type="quantitative">
+        <calculation class="tableau" formula="[on_time_rate_pct] / 100" />
+      </column>
+    </datasource>
+    <datasource caption="Monthly Trend" inline="true" name="monthly_trend" version="18.1">
+      <connection class="textscan" filename="/Users/ayushmanchowdhury/ecommerce-logistics-operations/data/tableau/tableau_monthly_trend.csv" separator="," locale="en_US" preview_is_fresh="false">
+        <relation name="tableau_monthly_trend" table="[tableau_monthly_trend#csv]" type="table" />
+        <cols>
+          <map key="[order_month]" value="[tableau_monthly_trend#csv].[order_month]" />
+          <map key="[total_orders]" value="[tableau_monthly_trend#csv].[total_orders]" />
+          <map key="[total_revenue]" value="[tableau_monthly_trend#csv].[total_revenue]" />
+          <map key="[late_orders]" value="[tableau_monthly_trend#csv].[late_orders]" />
+          <map key="[avg_delivery_days]" value="[tableau_monthly_trend#csv].[avg_delivery_days]" />
+          <map key="[avg_delay_days]" value="[tableau_monthly_trend#csv].[avg_delay_days]" />
+          <map key="[on_time_rate_pct]" value="[tableau_monthly_trend#csv].[on_time_rate_pct]" />
+        </cols>
+        <metadata-records>
+          <metadata-record class="column">
+            <remote-name>order_month</remote-name>
+            <remote-type>91</remote-type>
+            <local-name>[order_month]</local-name>
+            <parent-name>[tableau_monthly_trend#csv]</parent-name>
+            <remote-alias>order_month</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>total_orders</remote-name>
+            <remote-type>4</remote-type>
+            <local-name>[total_orders]</local-name>
+            <parent-name>[tableau_monthly_trend#csv]</parent-name>
+            <remote-alias>total_orders</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>total_revenue</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[total_revenue]</local-name>
+            <parent-name>[tableau_monthly_trend#csv]</parent-name>
+            <remote-alias>total_revenue</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>late_orders</remote-name>
+            <remote-type>4</remote-type>
+            <local-name>[late_orders]</local-name>
+            <parent-name>[tableau_monthly_trend#csv]</parent-name>
+            <remote-alias>late_orders</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>avg_delivery_days</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[avg_delivery_days]</local-name>
+            <parent-name>[tableau_monthly_trend#csv]</parent-name>
+            <remote-alias>avg_delivery_days</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>avg_delay_days</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[avg_delay_days]</local-name>
+            <parent-name>[tableau_monthly_trend#csv]</parent-name>
+            <remote-alias>avg_delay_days</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>on_time_rate_pct</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[on_time_rate_pct]</local-name>
+            <parent-name>[tableau_monthly_trend#csv]</parent-name>
+            <remote-alias>on_time_rate_pct</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <column caption="Order Month" datatype="date" name="[order_month]" role="dimension" type="ordinal" />
+      <column caption="Total Orders" datatype="integer" name="[total_orders]" role="measure" type="quantitative" />
+      <column caption="Total Revenue" datatype="real" name="[total_revenue]" role="measure" type="quantitative" />
+      <column caption="Late Orders" datatype="integer" name="[late_orders]" role="measure" type="quantitative" />
+      <column caption="Avg Delivery Days" datatype="real" name="[avg_delivery_days]" role="measure" type="quantitative" />
+      <column caption="Avg Delay Days" datatype="real" name="[avg_delay_days]" role="measure" type="quantitative" />
+      <column caption="On-Time Rate Pct" datatype="real" name="[on_time_rate_pct]" role="measure" type="quantitative" />
+    </datasource>
+    <datasource caption="Delay Buckets" inline="true" name="delay_buckets" version="18.1">
+      <connection class="textscan" filename="/Users/ayushmanchowdhury/ecommerce-logistics-operations/data/tableau/tableau_delay_buckets.csv" separator="," locale="en_US" preview_is_fresh="false">
+        <relation name="tableau_delay_buckets" table="[tableau_delay_buckets#csv]" type="table" />
+        <cols>
+          <map key="[sort_order]" value="[tableau_delay_buckets#csv].[sort_order]" />
+          <map key="[bucket_label]" value="[tableau_delay_buckets#csv].[bucket_label]" />
+          <map key="[order_count]" value="[tableau_delay_buckets#csv].[order_count]" />
+          <map key="[avg_review_score]" value="[tableau_delay_buckets#csv].[avg_review_score]" />
+          <map key="[pct_1_star]" value="[tableau_delay_buckets#csv].[pct_1_star]" />
+          <map key="[pct_5_star]" value="[tableau_delay_buckets#csv].[pct_5_star]" />
+          <map key="[avg_delay_days]" value="[tableau_delay_buckets#csv].[avg_delay_days]" />
+        </cols>
+        <metadata-records>
+          <metadata-record class="column">
+            <remote-name>sort_order</remote-name>
+            <remote-type>4</remote-type>
+            <local-name>[sort_order]</local-name>
+            <parent-name>[tableau_delay_buckets#csv]</parent-name>
+            <remote-alias>sort_order</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>bucket_label</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[bucket_label]</local-name>
+            <parent-name>[tableau_delay_buckets#csv]</parent-name>
+            <remote-alias>bucket_label</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>order_count</remote-name>
+            <remote-type>4</remote-type>
+            <local-name>[order_count]</local-name>
+            <parent-name>[tableau_delay_buckets#csv]</parent-name>
+            <remote-alias>order_count</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>avg_review_score</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[avg_review_score]</local-name>
+            <parent-name>[tableau_delay_buckets#csv]</parent-name>
+            <remote-alias>avg_review_score</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>pct_1_star</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[pct_1_star]</local-name>
+            <parent-name>[tableau_delay_buckets#csv]</parent-name>
+            <remote-alias>pct_1_star</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>pct_5_star</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[pct_5_star]</local-name>
+            <parent-name>[tableau_delay_buckets#csv]</parent-name>
+            <remote-alias>pct_5_star</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>avg_delay_days</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[avg_delay_days]</local-name>
+            <parent-name>[tableau_delay_buckets#csv]</parent-name>
+            <remote-alias>avg_delay_days</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <column caption="Sort Order" datatype="integer" name="[sort_order]" role="dimension" type="ordinal" />
+      <column caption="Delay Bucket" datatype="string" name="[bucket_label]" role="dimension" type="nominal" />
+      <column caption="Order Count" datatype="integer" name="[order_count]" role="measure" type="quantitative" />
+      <column caption="Avg Review Score" datatype="real" name="[avg_review_score]" role="measure" type="quantitative" />
+      <column caption="Pct 1 Star" datatype="real" name="[pct_1_star]" role="measure" type="quantitative" />
+      <column caption="Pct 5 Star" datatype="real" name="[pct_5_star]" role="measure" type="quantitative" />
+      <column caption="Avg Delay Days" datatype="real" name="[avg_delay_days]" role="measure" type="quantitative" />
+      <column caption="Is Late Delivery" datatype="string" name="[is_late]" role="dimension" type="nominal">
+        <calculation class="tableau" formula="IF [avg_delay_days] &gt; 0 THEN &quot;Late&quot; ELSE &quot;On Time or Early&quot; END" />
+      </column>
+    </datasource>
+    <datasource caption="RFM Segments" inline="true" name="rfm_segments" version="18.1">
+      <connection class="textscan" filename="/Users/ayushmanchowdhury/ecommerce-logistics-operations/data/tableau/tableau_rfm_segments.csv" separator="," locale="en_US" preview_is_fresh="false">
+        <relation name="tableau_rfm_segments" table="[tableau_rfm_segments#csv]" type="table" />
+        <cols>
+          <map key="[Customer ID]" value="[tableau_rfm_segments#csv].[Customer ID]" />
+          <map key="[Last Purchase Date]" value="[tableau_rfm_segments#csv].[Last Purchase Date]" />
+          <map key="[Recency Days]" value="[tableau_rfm_segments#csv].[Recency Days]" />
+          <map key="[Frequency]" value="[tableau_rfm_segments#csv].[Frequency]" />
+          <map key="[Monetary Value]" value="[tableau_rfm_segments#csv].[Monetary Value]" />
+          <map key="[R Score]" value="[tableau_rfm_segments#csv].[R Score]" />
+          <map key="[F Score]" value="[tableau_rfm_segments#csv].[F Score]" />
+          <map key="[M Score]" value="[tableau_rfm_segments#csv].[M Score]" />
+          <map key="[RFM Total]" value="[tableau_rfm_segments#csv].[RFM Total]" />
+          <map key="[Customer Segment]" value="[tableau_rfm_segments#csv].[Customer Segment]" />
+          <map key="[Reference Date]" value="[tableau_rfm_segments#csv].[Reference Date]" />
+        </cols>
+        <metadata-records>
+          <metadata-record class="column">
+            <remote-name>Customer ID</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Customer ID]</local-name>
+            <parent-name>[tableau_rfm_segments#csv]</parent-name>
+            <remote-alias>Customer ID</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Last Purchase Date</remote-name>
+            <remote-type>91</remote-type>
+            <local-name>[Last Purchase Date]</local-name>
+            <parent-name>[tableau_rfm_segments#csv]</parent-name>
+            <remote-alias>Last Purchase Date</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Recency Days</remote-name>
+            <remote-type>4</remote-type>
+            <local-name>[Recency Days]</local-name>
+            <parent-name>[tableau_rfm_segments#csv]</parent-name>
+            <remote-alias>Recency Days</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Frequency</remote-name>
+            <remote-type>4</remote-type>
+            <local-name>[Frequency]</local-name>
+            <parent-name>[tableau_rfm_segments#csv]</parent-name>
+            <remote-alias>Frequency</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Monetary Value</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[Monetary Value]</local-name>
+            <parent-name>[tableau_rfm_segments#csv]</parent-name>
+            <remote-alias>Monetary Value</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>R Score</remote-name>
+            <remote-type>4</remote-type>
+            <local-name>[R Score]</local-name>
+            <parent-name>[tableau_rfm_segments#csv]</parent-name>
+            <remote-alias>R Score</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>F Score</remote-name>
+            <remote-type>4</remote-type>
+            <local-name>[F Score]</local-name>
+            <parent-name>[tableau_rfm_segments#csv]</parent-name>
+            <remote-alias>F Score</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>M Score</remote-name>
+            <remote-type>4</remote-type>
+            <local-name>[M Score]</local-name>
+            <parent-name>[tableau_rfm_segments#csv]</parent-name>
+            <remote-alias>M Score</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>RFM Total</remote-name>
+            <remote-type>4</remote-type>
+            <local-name>[RFM Total]</local-name>
+            <parent-name>[tableau_rfm_segments#csv]</parent-name>
+            <remote-alias>RFM Total</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Customer Segment</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[Customer Segment]</local-name>
+            <parent-name>[tableau_rfm_segments#csv]</parent-name>
+            <remote-alias>Customer Segment</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>Reference Date</remote-name>
+            <remote-type>91</remote-type>
+            <local-name>[Reference Date]</local-name>
+            <parent-name>[tableau_rfm_segments#csv]</parent-name>
+            <remote-alias>Reference Date</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>date</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <column caption="Customer ID" datatype="string" name="[Customer ID]" role="dimension" type="nominal" />
+      <column caption="Last Purchase Date" datatype="date" name="[Last Purchase Date]" role="dimension" type="ordinal" />
+      <column caption="Recency Days" datatype="integer" name="[Recency Days]" role="measure" type="quantitative" />
+      <column caption="Frequency" datatype="integer" name="[Frequency]" role="measure" type="quantitative" />
+      <column caption="Monetary Value" datatype="real" name="[Monetary Value]" role="measure" type="quantitative" />
+      <column caption="R Score" datatype="integer" name="[R Score]" role="measure" type="quantitative" />
+      <column caption="F Score" datatype="integer" name="[F Score]" role="measure" type="quantitative" />
+      <column caption="M Score" datatype="integer" name="[M Score]" role="measure" type="quantitative" />
+      <column caption="RFM Total" datatype="integer" name="[RFM Total]" role="measure" type="quantitative" />
+      <column caption="Customer Segment" datatype="string" name="[Customer Segment]" role="dimension" type="nominal" />
+      <column caption="Reference Date" datatype="date" name="[Reference Date]" role="dimension" type="ordinal" />
+    </datasource>
+    <datasource caption="Executive KPIs" inline="true" name="executive_kpis" version="18.1">
+      <connection class="textscan" filename="/Users/ayushmanchowdhury/ecommerce-logistics-operations/data/tableau/tableau_executive_kpis.csv" separator="," locale="en_US" preview_is_fresh="false">
+        <relation name="tableau_executive_kpis" table="[tableau_executive_kpis#csv]" type="table" />
+        <cols>
+          <map key="[total_delivered_orders]" value="[tableau_executive_kpis#csv].[total_delivered_orders]" />
+          <map key="[unique_customers]" value="[tableau_executive_kpis#csv].[unique_customers]" />
+          <map key="[total_revenue]" value="[tableau_executive_kpis#csv].[total_revenue]" />
+          <map key="[total_freight]" value="[tableau_executive_kpis#csv].[total_freight]" />
+          <map key="[avg_delivery_days]" value="[tableau_executive_kpis#csv].[avg_delivery_days]" />
+          <map key="[avg_delay_days]" value="[tableau_executive_kpis#csv].[avg_delay_days]" />
+          <map key="[late_orders]" value="[tableau_executive_kpis#csv].[late_orders]" />
+          <map key="[on_time_rate_pct]" value="[tableau_executive_kpis#csv].[on_time_rate_pct]" />
+          <map key="[avg_review_score]" value="[tableau_executive_kpis#csv].[avg_review_score]" />
+          <map key="[top_revenue_state]" value="[tableau_executive_kpis#csv].[top_revenue_state]" />
+          <map key="[worst_delay_state]" value="[tableau_executive_kpis#csv].[worst_delay_state]" />
+          <map key="[most_common_payment_type]" value="[tableau_executive_kpis#csv].[most_common_payment_type]" />
+          <map key="[repeat_customer_rate_pct]" value="[tableau_executive_kpis#csv].[repeat_customer_rate_pct]" />
+        </cols>
+        <metadata-records>
+          <metadata-record class="column">
+            <remote-name>total_delivered_orders</remote-name>
+            <remote-type>4</remote-type>
+            <local-name>[total_delivered_orders]</local-name>
+            <parent-name>[tableau_executive_kpis#csv]</parent-name>
+            <remote-alias>total_delivered_orders</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>unique_customers</remote-name>
+            <remote-type>4</remote-type>
+            <local-name>[unique_customers]</local-name>
+            <parent-name>[tableau_executive_kpis#csv]</parent-name>
+            <remote-alias>unique_customers</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>total_revenue</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[total_revenue]</local-name>
+            <parent-name>[tableau_executive_kpis#csv]</parent-name>
+            <remote-alias>total_revenue</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>total_freight</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[total_freight]</local-name>
+            <parent-name>[tableau_executive_kpis#csv]</parent-name>
+            <remote-alias>total_freight</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>avg_delivery_days</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[avg_delivery_days]</local-name>
+            <parent-name>[tableau_executive_kpis#csv]</parent-name>
+            <remote-alias>avg_delivery_days</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>avg_delay_days</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[avg_delay_days]</local-name>
+            <parent-name>[tableau_executive_kpis#csv]</parent-name>
+            <remote-alias>avg_delay_days</remote-alias>
+            <ordinal>5</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>late_orders</remote-name>
+            <remote-type>4</remote-type>
+            <local-name>[late_orders]</local-name>
+            <parent-name>[tableau_executive_kpis#csv]</parent-name>
+            <remote-alias>late_orders</remote-alias>
+            <ordinal>6</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>on_time_rate_pct</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[on_time_rate_pct]</local-name>
+            <parent-name>[tableau_executive_kpis#csv]</parent-name>
+            <remote-alias>on_time_rate_pct</remote-alias>
+            <ordinal>7</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>avg_review_score</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[avg_review_score]</local-name>
+            <parent-name>[tableau_executive_kpis#csv]</parent-name>
+            <remote-alias>avg_review_score</remote-alias>
+            <ordinal>8</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>top_revenue_state</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[top_revenue_state]</local-name>
+            <parent-name>[tableau_executive_kpis#csv]</parent-name>
+            <remote-alias>top_revenue_state</remote-alias>
+            <ordinal>9</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>worst_delay_state</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[worst_delay_state]</local-name>
+            <parent-name>[tableau_executive_kpis#csv]</parent-name>
+            <remote-alias>worst_delay_state</remote-alias>
+            <ordinal>10</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>most_common_payment_type</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[most_common_payment_type]</local-name>
+            <parent-name>[tableau_executive_kpis#csv]</parent-name>
+            <remote-alias>most_common_payment_type</remote-alias>
+            <ordinal>11</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>repeat_customer_rate_pct</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[repeat_customer_rate_pct]</local-name>
+            <parent-name>[tableau_executive_kpis#csv]</parent-name>
+            <remote-alias>repeat_customer_rate_pct</remote-alias>
+            <ordinal>12</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <column caption="Total Delivered Orders" datatype="integer" name="[total_delivered_orders]" role="measure" type="quantitative" />
+      <column caption="Unique Customers" datatype="integer" name="[unique_customers]" role="measure" type="quantitative" />
+      <column caption="Total Revenue" datatype="real" name="[total_revenue]" role="measure" type="quantitative" />
+      <column caption="Total Freight" datatype="real" name="[total_freight]" role="measure" type="quantitative" />
+      <column caption="Avg Delivery Days" datatype="real" name="[avg_delivery_days]" role="measure" type="quantitative" />
+      <column caption="Avg Delay Days" datatype="real" name="[avg_delay_days]" role="measure" type="quantitative" />
+      <column caption="Late Orders" datatype="integer" name="[late_orders]" role="measure" type="quantitative" />
+      <column caption="On-Time Rate Pct" datatype="real" name="[on_time_rate_pct]" role="measure" type="quantitative" />
+      <column caption="Avg Review Score" datatype="real" name="[avg_review_score]" role="measure" type="quantitative" />
+      <column caption="Top Revenue State" datatype="string" name="[top_revenue_state]" role="dimension" type="nominal" />
+      <column caption="Worst Delay State" datatype="string" name="[worst_delay_state]" role="dimension" type="nominal" />
+      <column caption="Most Common Payment" datatype="string" name="[most_common_payment_type]" role="dimension" type="nominal" />
+      <column caption="Repeat Customer Rate Pct" datatype="real" name="[repeat_customer_rate_pct]" role="measure" type="quantitative" />
+    </datasource>
+    <datasource caption="Payment Summary" inline="true" name="payment_summary" version="18.1">
+      <connection class="textscan" filename="/Users/ayushmanchowdhury/ecommerce-logistics-operations/data/tableau/tableau_payment_summary.csv" separator="," locale="en_US" preview_is_fresh="false">
+        <relation name="tableau_payment_summary" table="[tableau_payment_summary#csv]" type="table" />
+        <cols>
+          <map key="[payment_type]" value="[tableau_payment_summary#csv].[payment_type]" />
+          <map key="[order_count]" value="[tableau_payment_summary#csv].[order_count]" />
+          <map key="[total_payment_value]" value="[tableau_payment_summary#csv].[total_payment_value]" />
+          <map key="[avg_payment_value]" value="[tableau_payment_summary#csv].[avg_payment_value]" />
+          <map key="[share_of_revenue_pct]" value="[tableau_payment_summary#csv].[share_of_revenue_pct]" />
+        </cols>
+        <metadata-records>
+          <metadata-record class="column">
+            <remote-name>payment_type</remote-name>
+            <remote-type>129</remote-type>
+            <local-name>[payment_type]</local-name>
+            <parent-name>[tableau_payment_summary#csv]</parent-name>
+            <remote-alias>payment_type</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>order_count</remote-name>
+            <remote-type>4</remote-type>
+            <local-name>[order_count]</local-name>
+            <parent-name>[tableau_payment_summary#csv]</parent-name>
+            <remote-alias>order_count</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>total_payment_value</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[total_payment_value]</local-name>
+            <parent-name>[tableau_payment_summary#csv]</parent-name>
+            <remote-alias>total_payment_value</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>avg_payment_value</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[avg_payment_value]</local-name>
+            <parent-name>[tableau_payment_summary#csv]</parent-name>
+            <remote-alias>avg_payment_value</remote-alias>
+            <ordinal>3</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+          <metadata-record class="column">
+            <remote-name>share_of_revenue_pct</remote-name>
+            <remote-type>8</remote-type>
+            <local-name>[share_of_revenue_pct]</local-name>
+            <parent-name>[tableau_payment_summary#csv]</parent-name>
+            <remote-alias>share_of_revenue_pct</remote-alias>
+            <ordinal>4</ordinal>
+            <local-type>real</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <column caption="Payment Type" datatype="string" name="[payment_type]" role="dimension" type="nominal" />
+      <column caption="Order Count" datatype="integer" name="[order_count]" role="measure" type="quantitative" />
+      <column caption="Total Payment Value" datatype="real" name="[total_payment_value]" role="measure" type="quantitative" />
+      <column caption="Avg Payment Value" datatype="real" name="[avg_payment_value]" role="measure" type="quantitative" />
+      <column caption="Share of Revenue Pct" datatype="real" name="[share_of_revenue_pct]" role="measure" type="quantitative" />
+    </datasource>
+  </datasources>
+</workbook>
