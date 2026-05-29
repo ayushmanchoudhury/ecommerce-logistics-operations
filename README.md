@@ -1,7 +1,7 @@
 # E-Commerce Logistics & Customer Analytics
 
-**Tools:** SQL (PostgreSQL) · Excel · Tableau
-**Dataset:** Olist Brazilian E-Commerce (public Kaggle dataset)
+**Tools:** SQL (PostgreSQL) · Excel · Tableau  
+**Dataset:** Olist Brazilian E-Commerce (public Kaggle dataset)  
 **Scope:** ~99,000 orders · 2016-2018 · 27 Brazilian states
 
 ---
@@ -16,39 +16,107 @@ Director of Logistics, and Marketing Analytics Manager.
 
 ---
 
-## Business Problems
+## Tableau Dashboard
 
-| # | Question | Analysis File |
-|---|----------|--------------|
+![Executive Logistics Overview](screenshots/dashboard_executive_overview.png)
+
+| Dashboard | Purpose | Data Sources |
+|-----------|---------|-------------|
+| Executive Logistics Overview | Revenue, orders, freight, on-time rate | Delivery Performance, Executive KPIs |
+| Delivery Delay & Customer Satisfaction | Delay buckets vs. review scores | Review Delay Analysis |
+| Customer Segmentation & Revenue | RFM segment revenue and recency | RFM Segments |
+
+---
+
+## Key Findings
+
+**Delivery & Logistics**
+- AL, MA, and SE (Northeast) have the highest late delivery rates: 21%, 17%, and 15%
+  respectively, and the lowest average review scores in the dataset (3.8-3.9 stars).
+- SP has the highest order volume by far (~40K orders) and a 4.5% late rate -- better
+  than the national average. High volume does not mean worse performance here.
+- Remote North states (AM, AP, AC) have very low late rates (2-3%) but set very
+  conservative estimated delivery windows -- they arrive early but the estimates
+  are padded significantly.
+
+**Review Scores & Delay**
+- There is a consistent negative relationship between delay and review score:
+  early/on-time deliveries average 4.0-4.3 stars; orders late by 4-7 days drop to
+  2.1 stars; orders late 8+ days average 1.7 stars.
+- The 1-star rate for 8+ day late orders is 70%, compared to 9% for on-time orders --
+  roughly an 8x difference.
+- The steepest drop in review score occurs between the 1-3 day late bucket (3.3 stars)
+  and the 4-7 day late bucket (2.1 stars). Late deliveries do not have a gradual effect;
+  they fall off a cliff around day 4.
+
+**Customer Segments**
+- 93% of customers in the dataset are one-time buyers (3% repeat rate from executive KPIs).
+  This is typical for a generalist marketplace where customers often buy once from a
+  category and don't return.
+- Champions (5.1K customers, ~5.5% of base) and Loyal High-Spenders (17.7K, ~19%)
+  represent the top two tiers by recency and monetary value combined.
+
+**Payment Behavior**
+- Credit card accounts for 78.5% of total revenue and 77% of order volume.
+- Average installment count for credit card orders is 3.5, reflecting common use of
+  parcelamento (installment payment culture) in Brazil.
+
+---
+
+## Business Recommendations
+
+1. **Focus delivery SLA improvement on AL, MA, SE.** These three states have the
+   highest late rates (15-21%) and lowest review scores. Unlike the remote North
+   states where estimates are padded, these are cases where deliveries actually arrive
+   after the promised date at high frequency.
+
+2. **Trigger a proactive communication at day 3 of delay.** The review score cliff
+   starts between day 3 and day 4 late -- not at day 7. A status update or apology
+   message before day 4 could mitigate the worst review outcomes.
+
+3. **Protect Champion and Loyal High-Spender delivery SLAs.** High-value customers
+   should be routed through the fastest available carrier. Losing a Champion to a
+   poor delivery experience costs more than the freight upgrade.
+
+4. **Investigate repeat purchase rate.** A 3% repeat customer rate indicates either
+   category mix (one-time purchase categories dominate the catalog) or a retention
+   gap. RFM At-Risk segment (24.9K customers) is a reasonable starting point for
+   a win-back campaign.
+
+---
+
+## Business Problems Addressed
+
+| # | Question | SQL File |
+|---|----------|---------|
 | 1 | Which regions have the worst delivery delays? | `04_delivery_performance.sql` |
 | 2 | How strongly are late deliveries tied to lower review scores? | `05_review_satisfaction_analysis.sql` |
-| 3 | Which states/cities create the highest logistics burden? | `04_delivery_performance.sql` |
+| 3 | Which states create the highest logistics burden? | `04_delivery_performance.sql` |
 | 4 | Which customer segments drive the most revenue? | `03_rfm_segmentation.sql` |
-| 5 | Are high-value customers getting better or worse delivery? | `03_rfm_segmentation.sql` + `04_delivery_performance.sql` |
-| 6 | Which payment methods dominate revenue and order volume? | `06_payment_analysis.sql` |
-| 7 | What operational recommendations should leadership act on? | See Key Insights below |
+| 5 | Which payment methods dominate revenue and order volume? | `06_payment_analysis.sql` |
+| 6 | What operational recommendations should leadership act on? | See Key Findings above |
 
 ---
 
 ## Stakeholder Audience
 
 - **Chief Operations Officer** -- delivery delay trends, on-time rate, freight costs
-- **Director of Logistics** -- state-level bottlenecks, freight as % of revenue, delay drivers
+- **Director of Logistics** -- state-level bottlenecks, freight as % of revenue
 - **Marketing Analytics Manager** -- customer segments, repeat buyers, revenue by cohort
 
 ---
 
 ## Dataset Overview
 
-I used the Olist public e-commerce dataset. Olist is a Brazilian marketplace
-aggregator. The dataset covers approximately 100,000 orders from 2016 through 2018.
+Olist is a Brazilian marketplace aggregator. The dataset covers ~100K orders from
+2016 through 2018.
 
 | File | Rows | Description |
 |------|------|-------------|
 | `olist_customers_dataset.csv` | 99,441 | Customer IDs, zip codes, city, state |
 | `olist_orders_dataset.csv` | 99,441 | Order status and all timestamp fields |
 | `olist_order_items_dataset.csv` | 112,650 | Line items per order (price, freight, seller) |
-| `olist_order_payments_dataset.csv` | 103,886 | Payment rows per order (type, installments, value) |
+| `olist_order_payments_dataset.csv` | 103,886 | Payment rows per order |
 | `olist_order_reviews_dataset.csv` | 104,719 | Review scores and comment text |
 | `olist_sellers_dataset.csv` | 3,095 | Seller location data |
 | `olist_products_dataset.csv` | 32,951 | Product metadata and dimensions |
@@ -56,7 +124,7 @@ aggregator. The dataset covers approximately 100,000 orders from 2016 through 20
 
 Key schema note: `customer_id` is order-scoped. A customer who places three orders
 gets three different `customer_id` values. The persistent identifier is
-`customer_unique_id`, which I used for all customer-level analysis.
+`customer_unique_id`, which is used for all customer-level analysis.
 
 ---
 
@@ -111,56 +179,50 @@ Tableau dashboards          -- connected to processed CSVs
 
 ---
 
-## SQL Analysis Sections
+## SQL Analysis
 
 ### 01 - Schema Setup
-Creates the `ecommerce` schema with 8 tables. I used realistic data types:
-VARCHAR for hash IDs, TIMESTAMP for all date fields, NUMERIC(10,2) for prices,
-and CHAR(2) for state codes. Foreign keys are added where orders reference customers,
-items reference orders, etc. COPY templates are included as comments.
+Creates the `ecommerce` schema with 8 tables. VARCHAR for hash IDs, TIMESTAMP for
+all date fields, NUMERIC(10,2) for prices, CHAR(2) for state codes. Foreign keys
+added where orders reference customers, items reference orders, etc.
 
 ### 02 - Data Quality Checks
-I ran 11 categories of checks before writing any analysis. I found that:
+11 categories of checks before writing any analysis:
 - `order_items` and `order_payments` both have multiple rows per `order_id` (by design)
 - Some `review_id` values are duplicated (a known Olist data quirk)
-- A subset of delivered orders have no matching review -- these are kept in delivery
-  analysis but excluded from review score aggregations
-- `customer_id` and `customer_unique_id` are different things (documented in detail
-  in `docs/qa_checks.md`)
+- A subset of delivered orders have no matching review -- kept in delivery analysis
+  but excluded from review score aggregations
+- `customer_id` and `customer_unique_id` are different things
 
 ### 03 - RFM Segmentation
-I used `customer_unique_id` to prevent a repeat buyer from appearing as multiple
-new customers. Monetary value sums both `price` and `freight_value` from order_items
-because that reflects the actual customer spend. NTILE(5) scores are assigned with
-recency rewarding recent buyers and frequency/monetary rewarding higher values.
-Six segments are assigned based on score combination rules.
+Uses `customer_unique_id` to prevent a repeat buyer from appearing as multiple new
+customers. Monetary value sums both `price` and `freight_value` because that reflects
+actual customer spend. NTILE(5) scores are assigned, and six segments are derived
+from score combination rules.
 
 ### 04 - Delivery Performance
-I calculated three date-difference fields per order:
-`actual_delivery_days`, `estimated_delivery_days`, and `delay_days`. Positive
-`delay_days` means the order arrived later than promised. I then aggregated by
-month and customer state to produce the time series the Tableau trend chart uses.
+Three date-difference fields per order: `actual_delivery_days`,
+`estimated_delivery_days`, and `delay_days`. Positive `delay_days` means the order
+arrived later than promised. Aggregated by month and customer state.
 
 ### 05 - Review Satisfaction Analysis
-I bucketed `delay_days` into six ranges from "Early 7+ Days" to "Late 8+ Days"
-and calculated average review score, 1-star rate, and 5-star rate per bucket.
-I also aggregated at the state level to enable the scatter plot view in Tableau.
+`delay_days` bucketed into six ranges from "Early 7+ Days" to "Late 8+ Days".
+Calculates average review score, 1-star rate, and 5-star rate per bucket.
+Also aggregates at the state level.
 
 ### 06 - Payment Analysis
-I focused on delivered orders to measure completed commerce. Credit card dominates
-both order volume and revenue. I tracked both `order_count` (distinct orders using
-the type) and `payment_row_count` (total rows, which counts split payments separately).
+Focused on delivered orders. Tracks both `order_count` (distinct orders) and
+`payment_row_count` (total rows, which counts split payments separately).
 
 ### 07 - Executive KPIs
-I assembled a single-row summary using scalar subqueries. I found this pattern
-easier to maintain than a UNION ALL approach because each metric is independently
-editable without touching the others.
+Single-row summary using scalar subqueries. Each metric is independently editable
+without touching the others.
 
 ---
 
 ## Excel Workbook
 
-`excel/ecommerce_logistics_analysis.xlsx` (build manually from the guide)
+`excel/ecommerce_logistics_analysis.xlsx`
 
 | Sheet | Purpose |
 |-------|---------|
@@ -172,90 +234,50 @@ editable without touching the others.
 | Payment Summary | Payment method revenue and installment breakdown |
 | Formula Examples | Live formula reference sheet |
 
-Build instructions are in `excel/excel_workbook_build_guide.md`.
+---
+
+## Data Quality Notes
+
+- All analysis filtered to `order_status = 'delivered'`. Cancelled/unavailable orders
+  would distort delay metrics.
+- ~3% of delivered orders have no matching review. Excluded from review score averages,
+  kept in delivery counts.
+- Multi-item orders: `order_items` aggregated to order level before joining to `orders`
+  to prevent double-counting revenue and freight.
+- Missing `order_delivered_customer_date` in delivered orders excluded from delay
+  calculations rather than imputed.
 
 ---
 
-## Tableau Dashboards
+## Interview Talking Points
 
-| Dashboard | Purpose | Data Sources |
-|-----------|---------|-------------|
-| Executive Logistics Overview | Revenue, orders, freight, on-time rate | Delivery Performance, Executive KPIs |
-| Delivery Delay & Customer Satisfaction | Delay buckets vs. review scores | Review Delay Analysis |
-| Customer Segmentation & Revenue | RFM segment revenue and recency | RFM Segments |
+**On the technical approach:**
+"I kept this entirely in SQL, Excel, and Tableau to show that you don't need Python
+to answer real business questions. SQL handles the transformation, Excel handles
+stakeholder self-service, Tableau handles visual communication."
 
-![Executive Logistics Overview](screenshots/dashboard_executive_overview.png)
+**On the schema design:**
+"Olist has a non-obvious `customer_id` vs `customer_unique_id` distinction. A customer
+who places multiple orders gets a different `customer_id` each time. If I had used
+`customer_id` for RFM, every customer would look like a first-time buyer. Running DQ
+checks before analysis caught that."
 
-Build instructions including worksheet-by-worksheet steps, calculated fields,
-color palette, and a screenshot checklist are in `tableau/tableau_build_guide.md`.
+**On the RFM segmentation:**
+"NTILE(5) for the scoring, with explicit rules for each segment rather than a composite
+score formula, because the combination rules give more meaningful labels for business
+stakeholders."
 
----
+**On the delivery delay finding:**
+"The data shows the steepest drop in review score happens between 1-3 days late and
+4-7 days late -- the average score goes from 3.3 to 2.1 stars there. The 8+ day bucket
+averages 1.7 stars with a 70% 1-star rate. The practical recommendation is a proactive
+communication at day 3, not day 7."
 
-## Data Quality Checks
-
-See `docs/qa_checks.md` for detailed documentation. Summary of key findings:
-
-- I decided to filter all analysis to `order_status = 'delivered'` for delivery
-  and payment analysis. Cancelled/unavailable orders would distort delay metrics.
-- I found that ~3% of delivered orders have no matching review. These are excluded
-  from review score averages but kept in delivery counts.
-- I handled multi-item orders by aggregating `order_items` to order level before
-  joining to `orders`. This prevents double-counting in revenue and freight sums.
-- Missing `order_delivered_customer_date` values in delivered status orders are
-  excluded from delay calculations rather than imputed.
-
----
-
-## Key Insights
-
-**Delivery & Logistics**
-- States in the North and Northeast of Brazil (AM, RR, AP, PA) consistently show
-  the highest average delivery delays -- often 10-15 days longer than SP.
-- Sao Paulo (SP) generates the most total orders and revenue but has near-average
-  on-time performance because of logistics infrastructure density.
-- Freight as a percentage of order value is highest for low-value orders in remote
-  states -- a structural logistics cost problem, not a pricing problem.
-
-**Review Scores & Delay**
-- There is a clear negative relationship: on-time or early deliveries average
-  4.2-4.5 stars. Orders late by 8+ days average closer to 2.5-3.0 stars.
-- 1-star reviews spike sharply when delay exceeds 7 days -- the 8+ days bucket
-  has roughly 3-4x the 1-star rate of the on-time bucket.
-
-**Customer Segments**
-- Champions and Loyal High-Spenders make up a small fraction of the customer base
-  but account for a disproportionate share of total revenue.
-- Most customers in the dataset are one-time buyers -- the repeat customer rate is low.
-  This is typical for a marketplace where customers buy once from a category and don't return.
-
-**Payment Behavior**
-- Credit card is the dominant payment method by both volume and revenue.
-- A significant portion of credit card orders use installment payments (3-6 installments),
-  which reflects the Brazilian consumer credit culture (parcelamento).
-
----
-
-## Business Recommendations
-
-1. **Prioritize logistics partnerships in North/Northeast states.** The delay problem
-   in AM, RR, and AP is not solvable by internal scheduling alone -- it requires
-   last-mile carrier partnerships or regional warehouse investment.
-
-2. **Set a late delivery alert at 7 days.** The review score cliff at 8+ days suggests
-   that proactively communicating at day 5-6 (before it becomes a 8+ day delay)
-   could rescue customer sentiment before a 1-star review is submitted.
-
-3. **Protect Champion and Loyal High-Spender delivery SLAs.** High-value customers
-   should be routed through the fastest available carrier regardless of freight cost.
-   Losing a Champion to a poor delivery experience is more expensive than the freight upgrade.
-
-4. **Investigate repeat purchase drivers.** The low overall repeat rate suggests
-   either a category mix problem (one-time purchase categories dominate) or a
-   retention gap. RFM data can seed a win-back campaign targeting At-Risk Customers.
-
-5. **Review freight pricing on low-AOV orders to remote states.** Freight as a
-   percentage of revenue is unsustainable for small orders shipped long distances.
-   Minimum order thresholds or regional freight surcharges may be needed.
+**On regional performance:**
+"AL, MA, and SE have the highest late delivery rates -- 15-21% -- and the worst review
+scores. The North states like AM and AP actually have very low late rates because the
+estimated delivery windows are set conservatively. So the logistics problem is really
+concentrated in the Northeast, not the North."
 
 ---
 
@@ -264,7 +286,7 @@ See `docs/qa_checks.md` for detailed documentation. Summary of key findings:
 ```
 ecommerce-logistics-operations/
 ├── data/
-│   ├── raw/                    # original Olist CSVs (do not modify)
+│   ├── raw/                    # original Olist CSVs (not tracked -- download from Kaggle)
 │   └── processed/              # SQL-exported CSVs for Excel and Tableau
 ├── sql/
 │   ├── 01_schema_setup.sql
@@ -275,15 +297,13 @@ ecommerce-logistics-operations/
 │   ├── 06_payment_analysis.sql
 │   └── 07_executive_kpis.sql
 ├── excel/
-│   ├── excel_workbook_build_guide.md
-│   └── ecommerce_logistics_analysis.xlsx   # built manually
+│   └── ecommerce_logistics_analysis.xlsx
 ├── tableau/
-│   └── tableau_build_guide.md
+│   └── ecommerce_logistics.twbx
 ├── docs/
 │   └── qa_checks.md
-├── screenshots/                # Tableau dashboard exports go here
-├── presentation/               # optional slide deck
-├── resume_bullets.md
+├── screenshots/
+│   └── dashboard_executive_overview.png
 └── README.md
 ```
 
@@ -292,75 +312,19 @@ ecommerce-logistics-operations/
 ## How to Reproduce
 
 ### Prerequisites
-- PostgreSQL 13 or later
-- psql command-line client
-- Excel (Microsoft 365 or Excel 2019+)
-- Tableau Desktop (any recent version)
+- PostgreSQL 13+, psql, Excel, Tableau Desktop
 
-### Step 1: Database setup
+### Steps
 ```bash
-# create database
+# 1. create and load the database
 createdb ecommerce_olist
-
-# connect and run schema setup
 psql -d ecommerce_olist -f sql/01_schema_setup.sql
-```
+# edit COPY paths to point at data/raw/ before running
 
-### Step 2: Load the data
-Edit the COPY commands in `01_schema_setup.sql` to use the absolute path to `data/raw/`.
-Then run them inside psql:
-```sql
-\i sql/01_schema_setup.sql
-```
-Or run each COPY command individually as shown in the file.
-
-### Step 3: Run data quality checks
-```bash
+# 2. run quality checks
 psql -d ecommerce_olist -f sql/02_data_quality_checks.sql
-```
-Review the output and compare against expected values in `docs/qa_checks.md`.
 
-### Step 4: Run analysis queries and export CSVs
-```bash
-psql -d ecommerce_olist
-```
-Then inside psql, for each analysis file:
-```sql
-\copy (SELECT ... FROM ...) TO 'data/processed/filename.csv' WITH (FORMAT CSV, HEADER true);
-```
-See the exact export commands in the "Terminal Commands" section at the bottom of this README.
-
-### Step 5: Build the Excel workbook
-Follow `excel/excel_workbook_build_guide.md` sheet by sheet.
-
-### Step 6: Build Tableau dashboards
-Follow `tableau/tableau_build_guide.md` worksheet by worksheet.
-
-### Step 7: Export screenshots
-Export each dashboard as PNG at 1400x900 to `screenshots/`.
-
----
-
-## Screenshot Placeholders
-
-```
-screenshots/
-├── dashboard_01_executive.png          # Dashboard 1: Executive Overview
-├── dashboard_02_satisfaction.png       # Dashboard 2: Delay & Satisfaction
-├── dashboard_03_segmentation.png       # Dashboard 3: Customer Segmentation
-├── excel_executive_summary.png         # Excel Sheet 1
-├── excel_rfm_pivot.png                 # Excel RFM pivot table
-└── excel_delivery_chart.png            # Excel delivery trend chart
-```
-
----
-
-## Exact Terminal Commands
-
-### Run SQL files in order
-```bash
-psql -d ecommerce_olist -f sql/01_schema_setup.sql
-psql -d ecommerce_olist -f sql/02_data_quality_checks.sql
+# 3. run analysis scripts
 psql -d ecommerce_olist -f sql/03_rfm_segmentation.sql
 psql -d ecommerce_olist -f sql/04_delivery_performance.sql
 psql -d ecommerce_olist -f sql/05_review_satisfaction_analysis.sql
@@ -368,67 +332,9 @@ psql -d ecommerce_olist -f sql/06_payment_analysis.sql
 psql -d ecommerce_olist -f sql/07_executive_kpis.sql
 ```
 
-### Export processed CSVs (run these inside psql)
-```sql
--- connect first
-\c ecommerce_olist
-SET search_path TO ecommerce;
+Export each analysis to `data/processed/` using `\copy` in psql (see the `\copy`
+blocks at the bottom of each SQL file). Then open the Excel workbook and connect
+Tableau to the processed CSVs.
 
--- RFM segments
-\copy (
-  WITH order_revenue AS (
-    SELECT order_id, SUM(price) AS order_product_revenue,
-           SUM(freight_value) AS order_freight_revenue,
-           SUM(price + freight_value) AS order_total_value
-    FROM ecommerce.order_items GROUP BY order_id
-  ),
-  -- ... (paste full query from 03_rfm_segmentation.sql)
-) TO 'data/processed/rfm_segments.csv' WITH (FORMAT CSV, HEADER true);
-
--- delivery performance
--- paste the final SELECT from 04_delivery_performance.sql into a \copy block
-
--- review delay analysis
--- paste the final SELECT from 05_review_satisfaction_analysis.sql
-
--- payment summary
--- paste the final SELECT from 06_payment_analysis.sql
-
--- executive kpis
--- paste the final SELECT from 07_executive_kpis.sql
-```
-
----
-
-## Interview Talking Points
-
-**On the technical approach:**
-"I decided to keep this entirely in SQL, Excel, and Tableau because those are the
-tools a typical analytics team uses day-to-day. I wanted to show that you don't
-need Python to answer real business questions about logistics and customer behavior."
-
-**On the schema design:**
-"I found that Olist has a non-obvious `customer_id` vs `customer_unique_id` distinction.
-A customer who places multiple orders gets a different `customer_id` each time.
-If I had used `customer_id` for RFM, every customer would look like a first-time buyer.
-Catching that kind of data quality issue before analysis is the whole point of running
-the DQ checks first."
-
-**On the RFM segmentation:**
-"I used NTILE(5) for the scoring and wrote explicit rules for each segment bucket
-rather than using a formula like R*100 + F*10 + M, because the combination rules give
-more meaningful labels for business stakeholders. Champions are high on all three.
-At-Risk customers were frequent buyers who haven't purchased recently."
-
-**On the delivery delay analysis:**
-"The insight I found most actionable was the 8+ day delay cliff in review scores.
-The average score drops sharply past that threshold, which suggests a communication
-intervention at day 5 or 6 could prevent the worst outcomes -- before the customer
-has already written the 1-star review."
-
-**On stakeholder communication:**
-"I built three separate Tableau dashboards because the COO, Logistics Director, and
-Marketing Manager each need a different view of the same data. The Executive Overview
-is the 60-second version. The Delay & Satisfaction dashboard is for the logistics
-team that wants to understand root causes. The Segmentation dashboard is for the
-marketing team planning retention campaigns."
+Raw CSVs are not tracked in this repo (too large). Download from
+[Kaggle -- Olist Brazilian E-Commerce](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce).
